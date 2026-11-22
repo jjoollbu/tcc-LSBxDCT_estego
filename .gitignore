@@ -9,3 +9,6 @@ __pycache__/
 test_capa*
 test_estego*
 histograma_*.png
+
+dataset/capas/
+dataset/imagens/
