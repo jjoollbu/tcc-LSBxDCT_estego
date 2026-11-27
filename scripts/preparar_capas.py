@@ -9,7 +9,7 @@ png_dir, jpg_dir = pathlib.Path("dataset/capas/png"), pathlib.Path("dataset/capa
 png_dir.mkdir(parents=True, exist_ok=True); jpg_dir.mkdir(parents=True, exist_ok=True)
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 for i, r in sel.iterrows():
-    img = np.array(Image.open(f"dataset/bossbase/{r.id}.pgm"))
+    img = np.array(Image.open(f"dataset/imagens/{r.id}.pgm"))
     Image.fromarray(img).save(png_dir / f"{r.id}.png", compress_level=6)
     jpeglib.from_spatial(img[..., None]).write_spatial(str(jpg_dir / f"{r.id}.jpg"), qt=95)
     sel.loc[i, "sha256_png"] = sha(png_dir / f"{r.id}.png")

@@ -8,7 +8,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "src"))
 from dct import capacidade_dct
 from sementes import RNG_SORTEIO
 
-ORIGEM = pathlib.Path("dataset/bossbase")  # 10.000 arquivos .pgm
+ORIGEM = pathlib.Path("dataset/imagens")  # 10.000 arquivos .pgm
 MINIMO_BITS = 17_301                       # 110% da taxa alta (15.728 bits)
 POR_CATEGORIA, PILOTO = 30, 10
 
