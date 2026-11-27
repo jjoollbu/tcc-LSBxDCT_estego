@@ -371,6 +371,33 @@ Em caso de conflito com os arquivos 04, 05 e 08, vale este diário.
   quantização (Parseval) mais o arredondamento na decodificação. Nada aqui substitui os resultados
   pré-registrados
 
+## Versionamento dos dados da coleta (T4.4)
+- Data: 27/11/2026 · Responsável: Jonmar
+- Motivo: os gráficos de custo e de SSIM (scripts/graficos.py) e as tabelas de custo e qualidade
+  dependiam de uma pasta que só existia numa máquina (C:\Faculdade TCC\Resultados), e por isso não
+  eram reprodutíveis a partir do repositório. Os CSVs são pequenos (cerca de 3 MB), não contêm
+  imagens (a D-04 mantém fora do Git só as imagens) e seguem o formato do piloto, já versionado
+- Feito: cópia sem alteração para resultados/experimento/ (fim de linha LF, então o blob no Git é
+  idêntico ao arquivo). SHA-256 conferidos contra a origem, 8/8 idênticos:
+  - resultados.csv 12da2baf74be36774113af828197238d6f27df42147fdc3ac6c27a077f980022
+  - limpas.csv 67b4112daf792b855f3c5a219263fe032b75b17b94a1c623c629bc18b7b4d3d4
+  - tempos.csv 3b8a3c0cd6941f7cebdfa14ee3a0fb8d7bbdfc209d2f7695c233e1bc5cc6824a
+  - tabela_custo.csv cb4c99b70149a1f1e696cb4e73e84654172776cea1787509be0bb851a70a81d1
+  - tabela_qualidade.csv faf9ec81cc82d2f182dfba8e2ba27e959c44c3bce9ed9ed1d4477fa16de0d13e
+  - tabela_deteccao.csv 06c283550d0648283710661b17dba326b3eec6f238394e317081bbee18fb6c71
+  - tabela_fn.csv 625a24c3e8b57b3988adfd40aaa052bdfd1b143e70797684aaf9074270e25a7f
+  - tabela_fp.csv b485182e74962b32fcabbd33d0a475ca3b605ddad7ea74922c38561812247282
+- ambiente.json: extraído do JSON contido em "Ambiente do Experimento.txt" (saída de console do
+  coletar_ambiente.py na coleta), com o mesmo conteúdo, regravado com indentação de 2 espaços e LF
+- Conferência: scripts/analise.py rodado sobre uma cópia dos três CSVs, fora do repositório,
+  reproduziu as cinco tabelas da coleta (textos idênticos; diferença relativa máxima 2,2e−11 em
+  tabela_custo.csv e 6,4e−14 em tabela_qualidade.csv; detecção, FN e FP idênticas). A diferença vem da
+  biblioteca matemática de cada sistema (coleta em Linux/WSL2, conferência em Windows 10, Python
+  3.12.3, numpy 2.5.4, scipy 1.18.1, pandas 3.1.1)
+- Regra: resultados/experimento/ é a coleta congelada e não se edita; os scripts de reanálise já
+  recusam gravar nela, e scripts/graficos.py para se o SHA-256 de resultados.csv não for o acima
+- Pendente: criar a tag dados-v1 no commit que versiona estes arquivos
+
 ## Desvios
 (modelo: data · o que o protocolo previa · o que foi observado · o que foi adotado · quem aprovou)
 

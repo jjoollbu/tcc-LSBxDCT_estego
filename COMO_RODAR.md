@@ -34,8 +34,17 @@ pip install -r requirements.txt
   e, uma vez só, rode `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 - Na **VM / Linux**: `python3.12 -m venv .venv` e depois `source .venv/bin/activate`.
 
-O clone já traz os payloads (`dataset/payloads/*.bin`) e os CSVs (`selecao.csv`,
-`manifest.csv`, `todas_imagens.csv`). Só as imagens é que não vêm.
+O clone já traz os payloads (`dataset/payloads/*.bin`), os CSVs (`selecao.csv`,
+`manifest.csv`, `todas_imagens.csv`) e os dados da coleta do experimento
+(`resultados/experimento/`). Só as imagens é que não vêm.
+
+Para gerar os gráficos dos resultados (não precisa de imagem nenhuma):
+
+```powershell
+python scripts/graficos.py
+```
+
+Os gráficos saem em `resultados/graficos/`.
 
 ---
 

@@ -1,0 +1,44 @@
+{
+  "gerado_em": "2026-10-29T14:49:45.312237+00:00",
+  "hostname": "31cbc510b2d8",
+  "sistema_operacional": {
+    "sistema": "Linux",
+    "release": "6.18.54.1-microsoft-standard-WSL2",
+    "versao": "#1 SMP PREEMPT_DYNAMIC Tue Oct  6 19:13:07 UTC 2026",
+    "plataforma": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+  },
+  "python": "3.10.12",
+  "cpu": {
+    "descricao_platform": "x86_64",
+    "arquitetura": "x86_64",
+    "modelo": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "nucleos_fisicos": 6,
+    "nucleos_logicos": 12,
+    "freq_mhz": {
+      "atual": 2496.0100000000007,
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "ram_total_bytes": 8186023936,
+  "ram_total_gb": 7.62,
+  "energia": {
+    "governor": null,
+    "intel_no_turbo": null
+  },
+  "virtualizacao": "desconhecido (/.dockerenv presente)",
+  "bibliotecas": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "scikit-image": "0.25.2",
+    "statsmodels": "0.15.0",
+    "jpeglib": "1.0.2",
+    "Pillow": "12.3.0",
+    "psutil": "7.2.2"
+  },
+  "git": {
+    "commit": "a8ef486b9ca8c77c2e7f0efc53856d5527879d8f",
+    "arvore_limpa_src_scripts": true
+  }
+}

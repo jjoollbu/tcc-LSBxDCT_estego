@@ -1,0 +1,41 @@
+{
+  "gerado_em": "2026-11-27T19:38:53.288286+00:00",
+  "script": "scripts/graficos.py",
+  "commit_repositorio": "277c878d484fec635cf8d7cc616fe146d16e9bb3",
+  "sha256_script_lf": "80f238c1937fbd44e3830daeeaf232cb391c4b8cd1d0ae810fd4af830aa3bc5e",
+  "nota": "SHA-256 com fim de linha LF (= blob no Git)",
+  "coleta": "resultados/experimento",
+  "entradas_sha256_lf": {
+    "resultados/experimento/resultados.csv": "12da2baf74be36774113af828197238d6f27df42147fdc3ac6c27a077f980022",
+    "resultados/experimento/tabela_custo.csv": "cb4c99b70149a1f1e696cb4e73e84654172776cea1787509be0bb851a70a81d1",
+    "resultados/experimento_lim099/tabela_fn_lim099.csv": "bae414c4ef02a0c510ed18a122e500ac365911af4dc3e27cd4b64aa19ff99ab8",
+    "resultados/experimento_lim099/tabela_fp_lim099.csv": "a370d213629fc088667742d20ddab4a3f4d300f4f5a03d4b5748e8134cb555df",
+    "resultados/experimento_lim099/tabela_deteccao_lim099.csv": "dc12d3d58a5154d6827de3f6e632a629938d8519d4c467c74930ac533fcc3e3a",
+    "resultados/reanalise_pos_feedback/p_max_absoluto.csv": "70b5bf4f6ccffd2d38b11ccf8521c7aa85fc4b7ca217ec704d7f7c49a4b14277",
+    "resultados/reanalise_pos_feedback/auc_bootstrap.csv": "54b5efbd415052599ad2f0ce1551eb015a7b63993c3678cf4682f3071a696807",
+    "resultados/reanalise_pos_feedback/janelas_absolutas_fp.csv": "96b7d458ca096a456b655fb2bcd163b4b3a459de755623eb308a66bb5f13b424",
+    "resultados/reanalise_pos_feedback/janelas_absolutas_sensibilidade.csv": "71b6fabc8f4f8b4902a5fe31bdbd5238bd8976503b3828f67ec9dce632391d1f",
+    "resultados/reanalise_pos_feedback/janelas_absolutas_mcnemar.csv": "4c6b0de0a089e213f904c2bbc91795ebc806577b98ebfd38ff52aa1a5a22e35b",
+    "resultados/reanalise_pos_feedback/verif_parseval.csv": "56412565bef4085c4e2f7e99686434e6e169e0d8431608b021c5664b49910ba7",
+    "resultados/reanalise_pos_feedback/verif_parseval_resumo.csv": "24573477054f08bc56c22f27e5a40bb79b4218b412fa25b90258a996b1e030f1",
+    "resultados/reanalise_pos_feedback/histograma_dct_resumo.csv": "99fc6b80dbd4fb5b7e2b09426dfe306aea071b5c81db7441da52b071b4693a84"
+  },
+  "graficos": [
+    "01_custo.png",
+    "02_qualidade.png",
+    "03_deteccao.png",
+    "04_mcnemar.png",
+    "05_pmax.png",
+    "06_auc.png",
+    "07_janelas_absolutas.png",
+    "08_parseval.png",
+    "09_assimetria_dct.png"
+  ],
+  "ambiente": {
+    "sistema": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.3",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4"
+  }
+}
