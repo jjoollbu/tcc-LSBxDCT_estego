@@ -89,7 +89,7 @@ tcc-LSBxDCT_estego/
 │   ├── selecao.csv           as 120 imagens sorteadas (experimento + piloto)
 │   ├── todas_imagens.csv     textura e capacidade das 10.000 imagens
 │   ├── manifest.csv          SHA-256 de cada imagem original e capa
-│   ├── bossbase/             (fora do Git) os 10.000 .pgm
+│   ├── imagens/              (fora do Git) os 10.000 .pgm da BOSSBase
 │   └── capas/                (fora do Git) 120 PNG + 120 JPEG
 ├── resultados/
 │   ├── piloto/               coleta e tabelas do piloto
@@ -117,7 +117,7 @@ python -m pytest -q          # esperado: 13 passed (não precisa de imagens)
 
 ### Pipeline completo
 
-As etapas 2 em diante precisam das imagens em `dataset/bossbase/` (fora do Git).
+As etapas 2 em diante precisam das imagens em `dataset/imagens/` (fora do Git).
 
 | Etapa | Comando | Saída |
 |---|---|---|
@@ -266,4 +266,4 @@ completo está em
 - Todo código vai para o repositório com commit antes de qualquer medição.
 - Nenhum número é digitado à mão: tudo sai dos CSVs gerados pelos scripts.
 - Qualquer mudança em relação às decisões é registrada em `docs/diario-decisoes.md` antes de ser aplicada.
-- As imagens (`dataset/bossbase/`, `dataset/capas/`) ficam fora do Git; o `dataset/manifest.csv` traz o SHA-256 de cada uma.
+- As imagens (`dataset/imagens/`, `dataset/capas/`) ficam fora do Git; o `dataset/manifest.csv` traz o SHA-256 de cada uma.

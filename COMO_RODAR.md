@@ -62,7 +62,7 @@ qualquer máquina sem a BOSSBase. Se deu `13 passed`, seu ambiente está 100%.
 
 ## 3. Rodar com as imagens do experimento
 
-As pastas `dataset/bossbase/` (10.000 `.pgm`) e `dataset/capas/` ficam fora do Git
+As pastas `dataset/imagens/` (10.000 `.pgm`) e `dataset/capas/` ficam fora do Git
 (ver `.gitignore`). Escolha o caminho conforme o que você precisa:
 
 ### Caminho A — rápido (para a maioria)
@@ -76,7 +76,7 @@ Pronto. As capas abrem em qualquer visualizador e os scripts que usam as capas j
 Quer provar que o sorteio das imagens é reprodutível, ou refazer tudo:
 
 1. Coloque a **BOSSBase 1.01** (10.000 arquivos `.pgm`, 512x512, tons de cinza) em
-   `dataset/bossbase/`.
+   `dataset/imagens/`.
    - **Recomendado:** peça a cópia exata ao Jonmar — garante o mesmo SHA-256 do
      `manifest.csv`.
    - Alternativa: baixar a BOSSBase 1.01 oficial (projeto BOSS / espelho confiável).
@@ -92,7 +92,7 @@ Quer provar que o sorteio das imagens é reprodutível, ou refazer tudo:
 
 ## Teste manual de ida-e-volta (opcional)
 
-Com uma imagem em `dataset/bossbase/` (ex.: `6073.pgm`), num Python interativo:
+Com uma imagem em `dataset/imagens/` (ex.: `6073.pgm`), num Python interativo:
 
 ```python
 import sys; sys.path.insert(0, "src")
@@ -100,7 +100,7 @@ import numpy as np, hashlib
 from PIL import Image
 from lsb import esconder_lsb, extrair_lsb
 
-capa = np.array(Image.open("dataset/bossbase/6073.pgm"))
+capa = np.array(Image.open("dataset/imagens/6073.pgm"))
 payload = open("dataset/payloads/payload_media.bin", "rb").read()
 estego = esconder_lsb(capa, payload)
 recuperado = extrair_lsb(estego, len(payload))
