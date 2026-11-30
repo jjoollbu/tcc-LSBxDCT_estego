@@ -186,12 +186,9 @@ def fig_mcnemar():
             a.bar(x, g[col], width=0.24, color=COR[tc], label=f"Só o {tc.upper()} foi detectado")
             for xi, yi in zip(x, g[col]):
                 a.text(xi, yi + 0.4, str(yi), ha="center", va="bottom", fontsize=8.5, color=COR["tinta"])
-        for xi, (p, s, h) in enumerate(zip(g.p_bh, g.significativo_bh, g[["so_lsb", "so_dct"]].max(axis=1))):
-            a.text(xi, h + 2.5, pval(p) + ("" if s else "\n(sem diferença)"), ha="center", va="bottom",
-                   fontsize=8, color=COR["tinta"])
-        a.set_title(f"Limiar {br(L, 2)}"); eixo_taxas(a); a.set_ylim(0, topo * 1.6)
+        a.set_title(f"Limiar {br(L, 2)}"); eixo_taxas(a); a.set_ylim(0, topo * 1.25)
     ax[0].set_ylabel("Pares discordantes (de 90)"); ax[0].legend(loc="upper left")
-    fig.suptitle("Teste de McNemar (LSB × DCT na mesma imagem): nenhuma diferença significativa nos dois limiares")
+    fig.suptitle("Teste de McNemar (LSB × DCT na mesma imagem)")
     salvar(fig, "04_mcnemar.png", "McNemar exato pareado; p ajustado por Benjamini-Hochberg na família de detecção. "
            "Os pares em que as duas ou nenhuma foram detectadas não entram no teste. Fonte: tabela_deteccao_lim099.csv.")
 
@@ -237,7 +234,7 @@ def fig_auc():
         a.yaxis.set_major_formatter(lambda v, _: br(v, 1))
     ax[0].set_ylabel("AUC (1 = separação perfeita)"); ax[0].legend(loc="lower center", bbox_to_anchor=(0.5, 0.1))
     fig.suptitle("AUC: o detector separa melhor as estego DCT das capas limpas do que as estego LSB")
-    salvar(fig, "06_auc.png", "AUC = P(p_estego > p_limpa), 90 estego × 90 capas limpas do mesmo formato; IC 95% por "
+    salvar(fig, "05_auc.png", "AUC = P(p_estego > p_limpa), 90 estego × 90 capas limpas do mesmo formato; IC 95% por "
            "bootstrap estratificado (2.000 reamostragens). Análise exploratória. Fonte: auc_bootstrap.csv.")
 
 
@@ -321,8 +318,7 @@ def main():
     res = ler(fonte / "resultados.csv", dtype={"id": str})
     assert len(res) == 540, "resultados.csv inesperado"
     fig_custo(fonte, res)
-    fig_qualidade(res); fig_deteccao(); fig_mcnemar(); fig_pmax(); fig_auc(); fig_janelas(); fig_parseval()
-    fig_assimetria()
+    fig_qualidade(res); fig_deteccao(); fig_mcnemar(); fig_auc()
 
     sha = lambda q: hashlib.sha256(q.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     rel = lambda q: str(q.relative_to(RAIZ)).replace("\\", "/") if q.is_relative_to(RAIZ) else str(q)
