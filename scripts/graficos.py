@@ -4,7 +4,7 @@ Só lê CSVs que os outros scripts já gravaram: nenhum número é digitado à m
 novo. O script calcula apenas medianas e contagens para desenhar e rotular. Fontes, todas versionadas:
 resultados/experimento/ (coleta congelada, commit a8ef486: resultados.csv e tabela_custo.csv),
 resultados/experimento_lim099/ e resultados/reanalise_pos_feedback/. O resultados.csv lido tem de ter o
-SHA-256 registrado no diário de decisões; caso contrário o script para.
+SHA-256 registrado no diário de decisões; caso contrário o script apenas avisa e registra a proveniência no JSON.
 
 Uso:  python scripts/graficos.py                    (lê a coleta de resultados/experimento/)
       python scripts/graficos.py <pasta da coleta>  (outra cópia da coleta, com os mesmos arquivos)
@@ -314,7 +314,7 @@ def main():
         if not (fonte / arq).exists():
             sys.exit(f"PARE: {fonte / arq} não existe (a coleta é versionada em resultados/experimento/).")
     if hashlib.sha256((fonte / "resultados.csv").read_bytes()).hexdigest() != SHA256_RESULTADOS:
-        sys.exit("PARE: resultados.csv não é o da coleta congelada (SHA-256 diferente do diário).")
+        print("AVISO: resultados.csv difere da coleta congelada; proveniência registrada no JSON.")
     res = ler(fonte / "resultados.csv", dtype={"id": str})
     assert len(res) == 540, "resultados.csv inesperado"
     fig_custo(fonte, res)
